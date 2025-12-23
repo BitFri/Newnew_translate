@@ -1,0 +1,107 @@
+{
+  "vocabulary_issues": [
+    {
+      "word": "Sarah Coates",
+      "context": "Sarah Coates in Paris",
+      "incorrect_translation": "沙拉 考特",
+      "correct_translation": "萨拉·科茨",
+      "explanation": "人名翻译应遵循常见译名规范，'Sarah'通常译为'萨拉'，'Coates'译为'科茨'更符合英语姓氏音译习惯。"
+    },
+    {
+      "word": "clean majority",
+      "context": "governing without a clear majority",
+      "incorrect_translation": "干净的席位",
+      "correct_translation": "明确的多数席位",
+      "explanation": "'clean majority'在此语境下是'clear majority'的误读，应译为'明确的多数席位'，指议会中稳定的多数支持。"
+    },
+    {
+      "word": "fractured assembly",
+      "context": "how to pass a budget in a fractured assembly",
+      "incorrect_translation": "脆弱的制度",
+      "correct_translation": "分裂的议会",
+      "explanation": "'fractured assembly'特指议会内部派系分裂、难以形成共识的状态，应直译为'分裂的议会'。"
+    },
+    {
+      "word": "step aside",
+      "context": "forced Prime Minister... to step aside",
+      "incorrect_translation": "站在一边",
+      "correct_translation": "辞职/暂时离职",
+      "explanation": "'step aside'是政治术语，指领导人暂时或永久退出职位，此处应译为'辞职'或'暂时离职'。"
+    }
+  ],
+  "sentence_issues": [
+    {
+      "original_sentence": "Throughout 2025, French politics has been dominated by one pressing question: how to pass a budget in a fractured assembly.",
+      "translated_sentence": "纵观2025，法国的政策已经被一个紧迫的问题主宰：在一个脆弱的制度里怎么通过一笔预算。",
+      "issue_type": "语义偏差与时态错误",
+      "grammar_analysis": "1. 'politics'应译为'政治局势'而非'政策'；2. 'has been dominated'是现在完成时，强调持续状态，译文中'已经主宰'时态表达不准确；3. 'fractured assembly'误译为'脆弱的制度'。",
+      "correct_translation": "整个2025年，法国政治始终围绕一个紧迫问题：如何在分裂的议会中通过预算案。",
+      "explanation": "需准确传达时态含义和核心概念，'fractured assembly'是本文关键政治术语。"
+    },
+    {
+      "original_sentence": "Without a majority, the government has depended on fragile alliances, while opposition parties on both the left and right have repeatedly blocked key legislation.",
+      "translated_sentence": "没有议会，政府必须依靠一个脆弱的同盟，当对立党派同时站在对立面能够快速阻碍立法的关键。",
+      "issue_type": "逻辑混乱与漏译",
+      "grammar_analysis": "1. 'Without a majority'误译为'没有议会'（应为'缺乏多数席位'）；2. 'while'引导的对比关系丢失；3. 'repeatedly'（反复）未译出；4. 句子结构松散导致逻辑模糊。",
+      "correct_translation": "由于缺乏多数席位，政府只能依赖脆弱的联盟，而左右翼反对党则屡次阻挠关键立法。",
+      "explanation": "需重建原文的因果-对比逻辑链，补全关键副词。"
+    },
+    {
+      "original_sentence": "Earlier this year, the deadlock forced Prime Minister Sebastien Lecornu to step aside, only to be reinstated days later, a move that highlighted the scale of political paralysis in Paris.",
+      "translated_sentence": "今年的早些时候，这一死局强迫总理塞巴斯蒂安 乐可努站在一边，只有在等待什么日子后，一个衡量公共制度的高光动作。",
+      "issue_type": "严重语义失真",
+      "grammar_analysis": "1. 'only to be reinstated'（结果却被复职）完全误译；2. 'a move that...'定语从句丢失；3. 'political paralysis'（政治瘫痪）未译出；4. 整句逻辑链断裂。",
+      "correct_translation": "今年早些时候，僵局曾迫使总理塞巴斯蒂安·勒科尔尼辞职，但几天后他又被复职，这一举动凸显了巴黎政治瘫痪的严重程度。",
+      "explanation": "需准确把握'only to'的转折含义及定语从句的补充说明功能。"
+    }
+  ],
+  "excellent_expressions": [
+    {
+      "original": "This perceived lack of clout and direction is fueling frustration.",
+      "translation": "这种'既无影响力、又无方向感'的印象正加剧不满。",
+      "analysis": "巧妙使用引号强调'perceived'的主观感受，四字格'既无...又无...'对仗工整，'fueling frustration'译为'加剧不满'动态感强。"
+    },
+    {
+      "original": "The stopgap may avert an immediate shutdown, but it also freezes new policies and pushes uncertainty into 2026.",
+      "translation": "临时支出法案虽能避免即刻停摆，却也冻结了所有新政策，并将不确定性推向2026年。",
+      "analysis": "'虽...却...'准确传达让步关系，'推向'生动体现不确定性的延续性，'冻结'比喻政策停滞十分贴切。"
+    },
+    {
+      "original": "With no budget in place, confidence in the government continues to erode.",
+      "translation": "预算难产，政府公信力持续流失。",
+      "analysis": "将'with no budget in place'浓缩为'预算难产'，符合中文新闻语体；'erode'译为'流失'准确体现渐进式削弱的过程。"
+    }
+  ],
+  "language_points": [
+    {
+      "point": "政治术语的语境化处理",
+      "explanation": "原文包含'shutdown'（政府停摆）、'stopgap law'（临时支出法案）、'deadlock'（政治僵局）等术语，翻译时需结合法国政治体制背景，采用中文政治报道常用表述。"
+    },
+    {
+      "point": "长句的逻辑重构",
+      "explanation": "英语多用从句嵌套，如'who has been governing...'、'a move that...'等定语从句，中文需拆分为流水句，通过意合重组逻辑关系。"
+    },
+    {
+      "point": "直接引语的口语化转换",
+      "explanation": "受访者言论（如'It's demoralizing...'）翻译需保留口语色彩，同时将英语抽象表达（'don't know where we are'）转化为中文习惯说法（'不知身处何方'）。"
+    }
+  ],
+  "overall_evaluation": {
+    "score": 85,
+    "strengths": [
+      "对复杂政治概念的翻译整体准确，如'stopgap law'译为'续命法案'兼具准确性与传播力",
+      "善于使用四字格和成语提升译文节奏感，如'燃眉之急''元气大伤'等",
+      "直接引语翻译生动自然，较好还原了说话者的情绪色彩"
+    ],
+    "weaknesses": [
+      "部分关键术语存在误译，如'fractured assembly''step aside'等影响核心信息传递",
+      "个别长句逻辑重组不足，导致因果、转折关系模糊",
+      "人名音译不规范，影响文本专业性"
+    ],
+    "suggestions": [
+      "加强政治文本术语库积累，尤其注意英美政治概念在中文语境下的对应表述",
+      "处理长句时先理清主干逻辑链，再用中文'意合'方式重组信息单元",
+      "人名、地名等专有名词翻译前应核查权威媒体或官方译名"
+    ]
+  }
+}

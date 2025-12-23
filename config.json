@@ -1,0 +1,48 @@
+{
+    "crawler": {
+        "base_url": "https://www.cgtn.com",
+        "user_agents": [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Firefox/89.0 Safari/537.36",
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/605.1.15",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Edge/91.0.864.59 Safari/537.36",
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+        ],
+        "sitemap_urls": {
+            "latest_news": "https://www.cgtn.com/sitemap_latestnews.xml",
+            "news": "https://www.cgtn.com/sitemap_news.xml"
+        },
+        "max_retries": 5,
+        "request_timeout": 10,
+        "sleep_range": [
+            0.5,
+            1.5
+        ],
+        "max_links_to_check": 50,
+        "content_length_min": 500,
+        "date_range_days": 3
+    },
+    "headers": {
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.5",
+        "Connection": "keep-alive",
+        "Upgrade-Insecure-Requests": "1"
+    },
+    "output": {
+        "directory": "output_news_translation",
+        "file_extension": "*.md"
+    },
+    "ai": {
+        "api_key": "",
+        "api_url": "https://api.deepseek.com/v1/chat/completions",
+        "model": "deepseek-chat",
+        "correction_prompt": "请帮我详细分析这段翻译练习：\n1. 指出其中的生词、难词并提供精准释义\n2. 标记翻译中不通顺、不符合中文表达习惯或与原文意思有偏差的地方，并给出优化建议\n3. 提取原文中的精彩表达（如地道短语、固定搭配、修辞手法等），并提供对应的中文翻译和词汇对比分析\n4. 总结翻译过程中需要注意的语言点和提升方向。",
+        "max_tokens": 4000
+    },
+    "logging": {
+        "directory": "logs",
+        "level": "INFO",
+        "max_file_size": 10485760,
+        "backup_count": 5
+    }
+}

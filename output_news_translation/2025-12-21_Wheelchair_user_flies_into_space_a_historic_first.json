@@ -1,0 +1,106 @@
+{
+  "vocabulary_issues": [
+    {
+      "word": "blast into space",
+      "context": "became the first wheelchair user to blast into space",
+      "incorrect_translation": "坐上了蓝色起源的“新谢泼德”火箭",
+      "correct_translation": "成为首位进入太空的轮椅使用者",
+      "explanation": "原文强调‘blast into space’（冲入/进入太空）这一历史性成就，翻译未完全体现动作的爆发性和突破性。"
+    },
+    {
+      "word": "suborbital mission",
+      "context": "launched its New Shepard suborbital mission",
+      "incorrect_translation": "火箭",
+      "correct_translation": "亚轨道飞行任务",
+      "explanation": "‘suborbital mission’是专业术语，指未达到绕地轨道速度的太空飞行，翻译为‘火箭’过于笼统，丢失了关键的技术信息。"
+    },
+    {
+      "word": "Karman line",
+      "context": "to cross the Karman line",
+      "incorrect_translation": "太空线",
+      "correct_translation": "卡门线",
+      "explanation": "‘Karman line’是航空航天领域的专有名词，指海拔100公里处的太空分界线，应使用标准译名‘卡门线’。"
+    },
+    {
+      "word": "uncrewed",
+      "context": "two uncrewed orbital flights",
+      "incorrect_translation": "（未翻译）",
+      "correct_translation": "无人",
+      "explanation": "原文最后一段提到‘uncrewed orbital flights’（无人轨道飞行），这是蓝色起源的重要技术进展，翻译中完全遗漏了此信息。"
+    }
+  ],
+  "sentence_issues": [
+    {
+      "original_sentence": "The space company owned by American multibillionaire Jeff Bezos launched its New Shepard suborbital mission at 8:15 a.m. (1415 GMT) from its site in Texas.",
+      "translated_sentence": "早上8点15分，火箭从美国得克萨斯州“嗖”地一下垂直起飞，十分钟后又慢慢落回沙漠。",
+      "issue_type": "信息遗漏与不准确",
+      "grammar_analysis": "原句是包含所有者（Jeff Bezos）、任务名称（New Shepard suborbital mission）、具体时间（含GMT）和地点（Texas site）的完整陈述句。翻译句合并了首段和第六段信息，但遗漏了公司所有者、任务性质、GMT时间等关键细节，并添加了原文没有的拟声词（“嗖”地一下）和时间关联（“十分钟后”）。",
+      "correct_translation": "由美国亿万富翁杰夫·贝佐斯拥有的蓝色起源公司于上午8点15分（格林尼治标准时间14点15分）从其得克萨斯州的发射场发射了“新谢泼德”亚轨道任务。",
+      "explanation": "翻译遗漏了重要的事实性信息（公司所有者、具体任务名称、GMT时间），并进行了不必要的文学化加工，影响了新闻翻译的准确性和客观性。"
+    },
+    {
+      "original_sentence": "Dozens of people have traveled to space with Blue Origin, including the pop singer Katy Perry and William Shatner, who played the legendary Captain Kirk on \"Star Trek.\"",
+      "translated_sentence": "以前也有明星坐过蓝色起源，比如唱《Firework》的Katy Perry和演《星际迷航》船长的爷爷William Shatner。",
+      "issue_type": "措辞不准确与信息添加",
+      "grammar_analysis": "原句是现在完成时，陈述一个持续至今的事实（已有数十人乘坐），并举例说明。翻译句将时态改为过去时（“以前也有”），将“dozens of people”（数十人）简化为“明星”，并添加了原文没有的歌曲信息（《Firework》）和昵称（“爷爷”）。",
+      "correct_translation": "已有数十人乘坐蓝色起源的飞船进入太空，包括流行歌手凯蒂·佩里和在《星际迷航》中饰演传奇舰长柯克的威廉·夏特纳。",
+      "explanation": "翻译改变了原文的时态和范围（从“数十人”到“明星”），并添加了主观描述（“爷爷”），不够严谨。应忠实于原文的事实陈述。"
+    },
+    {
+      "original_sentence": "But Blue Origin also has ambitions to compete with Elon Musk's SpaceX in the orbital flight market.",
+      "translated_sentence": "蓝色起源还想做更大的火箭，跟Elon Musk的SpaceX比赛。",
+      "issue_type": "信息简化与不准确",
+      "grammar_analysis": "原句核心是“has ambitions to compete... in the orbital flight market”（有在轨道飞行市场竞争的雄心）。翻译句将其简化为“想做更大的火箭”和“比赛”，丢失了“轨道飞行市场”这一特定的竞争领域。",
+      "correct_translation": "但蓝色起源也怀有与埃隆·马斯克的SpaceX在轨道飞行市场一较高下的雄心。",
+      "explanation": "翻译过于口语化和简化，未能准确传达“orbital flight market”（轨道飞行市场）这一关键商业和技术竞争领域。"
+    }
+  ],
+  "excellent_expressions": [
+    {
+      "original": "\"After my accident, I really, really figured out how inaccessible our world still is\" for people with disabilities... \"If we want to be an inclusive society, we should be inclusive in every part, and not only in the parts we like to be,\"",
+      "translation": "“我受伤后才发现，世界对残疾人还有很多不方便。如果想让社会真正包容，就该处处包容，而不是只挑喜欢的部分。”",
+      "analysis": "这段对话翻译非常出色。1) 将“figured out”译为“才发现”，准确传达了顿悟感。2) “inaccessible”译为“不方便”，在上下文中贴切易懂。3) 将“inclusive society”和“inclusive in every part”的重复强调，用“真正包容”和“处处包容”来对应，处理巧妙。4) “not only in the parts we like to be”译为“而不是只挑喜欢的部分”，口语化且有力地传达了原文的批判意味。整体自然流畅，传神达意。"
+    },
+    {
+      "original": "The small, fully automated rocket took off vertically, and the capsule carrying the tourists then detached in flight before gently descending back to the Texas desert, slowed by parachutes.",
+      "translation": "火箭很小，全程自动，不用人开。飞到高空后，顶上的太空舱自己掉下来，用三把大伞轻轻落地。",
+      "analysis": "对技术过程的翻译做到了化繁为简、生动易懂。1) 将“small, fully automated”拆解并口语化为“很小，全程自动，不用人开”，非常清晰。2) “detached in flight”译为“自己掉下来”，虽不字字对应，但形象地表达了分离动作。3) “gently descending... slowed by parachutes”译为“用三把大伞轻轻落地”，补充了“三把”这个细节（虽原文未明确数量），并使用“轻轻落地”准确传达了轻柔着陆的状态。整体符合科普读物的语体要求。"
+    }
+  ],
+  "language_points": [
+    {
+      "point": "专有名词与术语的翻译",
+      "explanation": "在新闻和科技翻译中，专有名词（如人名、公司名、产品名、科技术语）的翻译需要准确和一致。例如：‘Blue Origin’应统一译为‘蓝色起源’，‘New Shepard’译为‘新谢泼德’，‘Karman line’译为‘卡门线’，‘suborbital’译为‘亚轨道’。随意简化或意译（如将‘suborbital mission’译为‘火箭’）会导致信息失真。"
+    },
+    {
+      "point": "新闻事实的忠实传递",
+      "explanation": "新闻翻译的核心是准确传递事实信息，包括时间、地点、人物、事件、数据等。翻译中应避免遗漏关键事实（如GMT时间、公司所有者、任务具体名称），也不应添加原文没有的主观描述或细节（如拟声词、人物昵称、具体降落伞数量），以保持报道的客观性。"
+    },
+    {
+      "point": "复杂长句的拆分与重组",
+      "explanation": "英文多长句，中文多短句。翻译时需在理解原句逻辑关系（如时间顺序、因果关系、主次信息）的基础上，进行合理拆分与重组。例如，将描述火箭发射、舱体分离、降落伞减速着陆的复合长句，拆分为几个中文短句，并按时间顺序排列，使表达更符合中文习惯。"
+    },
+    {
+      "point": "直接引语的处理",
+      "explanation": "直接引语的翻译应在忠实于说话者原意和语气的基础上，进行符合目标语表达习惯的转换。如本例中，将英语的强调（“really, really”）和抽象表述（“inclusive in every part”）转化为中文口语化的强调（“才发现”）和具体表述（“处处包容”），做到了‘信’与‘达’的结合。"
+    }
+  ],
+  "overall_evaluation": {
+    "score": 78,
+    "strengths": [
+      "整体可读性强，语言流畅自然，符合中文表达习惯。",
+      "对人物直接引语和技术过程描述的翻译处理出色，做到了生动易懂、传神达意。",
+      "能够对原文信息进行有效的概括和重组，使译文更紧凑。"
+    ],
+    "weaknesses": [
+      "在专有名词和关键术语的翻译上存在不准确或遗漏，如‘卡门线’、‘亚轨道任务’、‘无人轨道飞行’。",
+      "部分句子遗漏了重要的新闻事实细节（如具体时间格式、公司所有者），或添加了原文没有的主观描述。",
+      "对个别句子的理解有偏差，导致翻译不够准确（如将‘在轨道飞行市场竞争’简化为‘做更大的火箭比赛’）。"
+    ],
+    "suggestions": [
+      "加强科技新闻领域专业词汇的积累，确保术语翻译的准确性。翻译前可查阅相关资料或标准译法。",
+      "树立更强的“事实忠实”意识。翻译新闻时，优先确保时间、地点、人物、事件、数据等核心信息的完整与准确传递，避免随意增删。",
+      "在理解原文整体逻辑和细节的基础上进行翻译，特别是对于包含复杂信息或特定商业/技术背景的句子，需准确把握其核心含义。"
+    ]
+  }
+}

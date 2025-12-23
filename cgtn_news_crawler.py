@@ -7,60 +7,176 @@ import hashlib
 import xml.etree.ElementTree as ET
 import os
 from datetime import datetime, timedelta
+import logging
 from urllib.parse import urljoin
 
-class CGTNNewsCrawler:
+# 导入日志系统
+from logger import setup_logging, info, warning, error
+
+# 导入配置管理
+from config import config_manager
+
+# 导入缓存管理器
+from cache_manager import cache_manager
+
+# 导入基础爬虫类
+from base_crawler import BaseCGTNNewsCrawler
+
+# 初始化日志系统
+setup_logging(log_dir=config_manager.get('logging.directory'), 
+              log_level=getattr(logging, config_manager.get('logging.level')))
+
+class CGTNNewsCrawler(BaseCGTNNewsCrawler):
+    """
+    CGTN新闻爬虫类（同步版本）
+    继承自基础爬虫类BaseCGTNNewsCrawler，实现同步请求功能
+    
+    主要功能：
+    - 同步获取网页内容（带重试机制和缓存）
+    - 同步获取和解析网站地图
+    - 提取新闻链接（网站地图和首页两种方式）
+    - 提取新闻内容
+    - 日期解析与范围检查
+    """
     def __init__(self):
-        self.base_url = "https://www.cgtn.com"
-        # 使用固定的User-Agent列表，避免fake_useragent的问题
-        self.user_agents = [
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Firefox/89.0 Safari/537.36',
-            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1.1 Safari/605.1.15',
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Edge/91.0.864.59 Safari/537.36',
-            'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-        ]
+        """初始化爬虫实例"""
+        super().__init__()
+        # 创建requests会话，提高请求效率
         self.session = requests.Session()
-        # 3天前的日期
-        self.three_days_ago = datetime.now() - timedelta(days=3)
-        # 网站地图URL
-        self.sitemap_urls = {
-            'latest_news': 'https://www.cgtn.com/sitemap_latestnews.xml',
-            'news': 'https://www.cgtn.com/sitemap_news.xml'
-        }
-        
+    
     def get_headers(self):
-        """生成随机请求头"""
-        return {
-            'User-Agent': random.choice(self.user_agents),
-            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-            'Accept-Language': 'en-US,en;q=0.5',
-            'Connection': 'keep-alive',
-            'Upgrade-Insecure-Requests': '1'
-        }
+        """
+        生成随机请求头（保持向后兼容方法）
         
+        Returns:
+            dict: 随机生成的请求头
+        """
+        return self.get_random_headers()
+    
     def fetch_url(self, url):
-        """获取URL内容，包含重试机制"""
-        max_retries = 3
+        """
+        获取URL内容，包含重试机制和缓存支持
+        
+        Args:
+            url (str): 要请求的URL
+        
+        Returns:
+            str: URL的文本内容，如果请求失败则返回None
+        """
+        # 先尝试从缓存获取，避免重复请求
+        cached_content = cache_manager.get_cache(url)
+        if cached_content:
+            return cached_content
+            
+        max_retries = self.max_retries
         retries = 0
         
         while retries < max_retries:
             try:
-                response = self.session.get(url, headers=self.get_headers(), timeout=10)
-                response.raise_for_status()
-                return response.text
-            except requests.exceptions.RequestException as e:
-                print(f"请求失败: {e}")
+                # 使用会话发送GET请求，设置随机请求头和超时
+                with self.session.get(url, headers=self.get_headers(), timeout=self.request_timeout) as response:
+                    response.raise_for_status()  # 检查响应状态码
+                    content = response.text
+                    
+                    # 保存到缓存，下次请求可复用
+                    cache_manager.set_cache(url, content)
+                    
+                    return content
+            except Exception as e:
+                error(f"请求失败: {e}")
                 retries += 1
                 if retries < max_retries:
-                    print(f"{retries}秒后重试...")
-                    time.sleep(retries)
+                    # 随机等待一段时间后重试
+                    wait_time = random.uniform(*self.sleep_range)
+                    info(f"{retries}次重试后等待{wait_time:.2f}秒")
+                    time.sleep(wait_time)
                 else:
-                    print("达到最大重试次数")
+                    warning(f"达到最大重试次数，放弃请求: {url}")
                     return None
     
+    def fetch_sitemap(self, sitemap_url):
+        """
+        同步获取网站地图内容
+        
+        Args:
+            sitemap_url (str): 网站地图的URL
+        
+        Returns:
+            str: 网站地图的XML内容，如果请求失败则返回None
+        """
+        info(f"正在获取网站地图: {sitemap_url}")
+        return self.fetch_url(sitemap_url)
+    
+    def extract_links_from_sitemap(self, sitemap_url):
+        """
+        从网站地图中提取新闻链接
+        
+        Args:
+            sitemap_url (str): 网站地图的URL
+        
+        Returns:
+            list: 提取的新闻链接列表
+        """
+        xml_content = self.fetch_sitemap(sitemap_url)
+        return self.extract_links_from_sitemap_content(xml_content)
+    
+    def extract_news_links_from_homepage(self):
+        """
+        从首页提取新闻链接
+        
+        Returns:
+            list: 提取的新闻链接列表
+        """
+        info("从首页提取新闻链接")
+        homepage = self.fetch_url(self.base_url)
+        return self.extract_news_links_from_homepage_content(homepage)
+    
+    def extract_news_links(self):
+        """
+        提取新闻链接（优先使用网站地图）
+        
+        Returns:
+            list: 提取的新闻链接列表
+        """
+        links = []
+        
+        # 尝试从最新新闻网站地图获取链接（优先级最高）
+        links.extend(self.extract_links_from_sitemap(self.sitemap_urls['latest_news']))
+        
+        # 如果最新新闻网站地图没有足够的链接，尝试从普通新闻网站地图获取
+        if len(links) < self.max_links_to_check:
+            links.extend(self.extract_links_from_sitemap(self.sitemap_urls['news']))
+        
+        # 如果还是没有足够的链接，从首页提取
+        if len(links) < self.max_links_to_check:
+            links.extend(self.extract_news_links_from_homepage())
+        
+        return links
+    
+    def extract_news_content(self, url):
+        """
+        提取新闻内容
+        
+        Args:
+            url (str): 新闻URL
+        
+        Returns:
+            dict: 包含新闻标题、日期、正文等信息的字典
+        """
+        info(f"提取新闻内容: {url}")
+        html_content = self.fetch_url(url)
+        return self.extract_news_content_from_html(html_content, url)
+
     def parse_date(self, date_str):
-        """解析日期字符串为datetime对象"""
+        """
+        解析日期字符串为datetime对象
+        
+        Args:
+            date_str (str): 日期字符串
+        
+        Returns:
+            datetime: 解析后的日期对象，如果解析失败则返回None
+        """
         try:
             # 尝试不同的日期格式
             formats = [
@@ -93,42 +209,52 @@ class CGTNNewsCrawler:
                         pass
             return None
         except Exception as e:
-            print(f"日期解析错误: {e}")
+            error(f"日期解析错误: {e}")
             return None
-    
-    def is_within_three_days(self, news_date):
-        """检查新闻日期是否在最近3天内"""
-        if news_date is None:
-            return False
-        return news_date >= self.three_days_ago
-    
+
+# 移除重复定义的方法：is_within_three_days、fetch_sitemap、extract_links_from_sitemap、extract_news_links、extract_news_content
+# 保留功能更完善的版本
+
     def fetch_sitemap(self, sitemap_url):
-        """获取网站地图内容"""
-        print(f"正在获取网站地图: {sitemap_url}")
+        """
+        获取网站地图内容
+        
+        Args:
+            sitemap_url (str): 网站地图的URL
+        
+        Returns:
+            xml.etree.ElementTree.Element: 解析后的XML根元素，如果请求或解析失败则返回None
+        """
+        info(f"正在获取网站地图: {sitemap_url}")
         xml_content = self.fetch_url(sitemap_url)
         if not xml_content:
-            print("网站地图获取失败")
+            warning("网站地图获取失败")
             return None
         
         try:
             root = ET.fromstring(xml_content)
             return root
         except ET.ParseError as e:
-            print(f"解析网站地图失败: {e}")
+            error(f"解析网站地图失败: {e}")
             return None
             
     def extract_links_from_sitemap(self):
-        """从网站地图中提取新闻链接"""
+        """
+        从网站地图中提取新闻链接
+        
+        Returns:
+            list: 提取的新闻链接列表
+        """
         # 优先使用最新新闻的网站地图
         sitemap_root = self.fetch_sitemap(self.sitemap_urls['latest_news'])
         
         # 如果最新新闻网站地图不可用，尝试使用普通新闻网站地图
         if not sitemap_root:
-            print("尝试使用普通新闻网站地图...")
+            info("尝试使用普通新闻网站地图...")
             sitemap_root = self.fetch_sitemap(self.sitemap_urls['news'])
             
         if not sitemap_root:
-            print("所有网站地图均不可用，将使用传统方法获取链接")
+            warning("所有网站地图均不可用，将使用传统方法获取链接")
             return self.extract_news_links_from_homepage()
         
         news_links = []
@@ -151,17 +277,18 @@ class CGTNNewsCrawler:
         
         # 如果通过网站地图获取的链接过少，回退到传统方法
         if len(news_links) < 5:
-            print("从网站地图获取的链接过少，将补充使用传统方法")
+            info("从网站地图获取的链接过少，将补充使用传统方法")
             news_links.extend(self.extract_news_links_from_homepage())
         
         # 去重
         news_links = list(set(news_links))
-        print(f"从网站地图获取了{len(news_links)}个新闻链接")
+        info(f"从网站地图获取了{len(news_links)}个新闻链接")
         return news_links
         
     def extract_news_links_from_homepage(self):
-        """从首页提取新闻链接（作为备用方法）"""
-        print("正在从首页获取新闻链接...")
+        """
+        从首页提取新闻链接（作为备用方法）"""
+        info("正在从首页获取新闻链接...")
         html_content = self.fetch_url(self.base_url)
         if not html_content:
             return []
@@ -185,20 +312,31 @@ class CGTNNewsCrawler:
         return list(set(news_links))
         
     def extract_news_links(self):
-        """获取新闻链接的统一接口（优先使用网站地图）"""
+        """
+        获取新闻链接的统一接口（优先使用网站地图）
+        
+        Returns:
+            list: 提取的新闻链接列表
+        """
         return self.extract_links_from_sitemap()
     
     def extract_news_content(self, url):
-        """从新闻页面提取内容"""
-        print(f"正在提取新闻内容: {url}")
+        """
+        从新闻页面提取内容
+        
+        Args:
+            url (str): 新闻URL
+        
+        Returns:
+            tuple: (标题, 发布日期, 正文内容)，如果提取失败则返回(None, None, None)
+        """
+        info(f"正在提取新闻内容: {url}")
         html_content = self.fetch_url(url)
         if not html_content:
-            print(f"无法获取页面内容: {url}")
+            warning(f"无法获取页面内容: {url}")
             return None, None, None
         
         soup = BeautifulSoup(html_content, 'html.parser')
-        # 导入re模块用于乱码检测
-        import re
         
         # 提取标题
         title = ""
@@ -212,16 +350,16 @@ class CGTNNewsCrawler:
             meta_title = soup.find('meta', attrs={'property': 'og:title'})
             if meta_title and meta_title.get('content'):
                 title = meta_title['content'].strip()
-                print(f"从meta标签提取标题: {title}")
+                info(f"从meta标签提取标题: {title}")
         
         # 如果还是没有找到标题，尝试其他可能的标签
         if not title:
             title_tags = soup.find_all(['h2', 'h3', 'h4'], attrs={'class': lambda x: x and ('title' in x or 'headline' in x)})
             if title_tags:
                 title = title_tags[0].get_text().strip()
-                print(f"从其他标题标签提取标题: {title}")
+                info(f"从其他标题标签提取标题: {title}")
         
-        print(f"提取的标题: {title}")
+        info(f"提取的标题: {title}")
         
         # 提取发布日期
         publish_date = None
@@ -230,11 +368,11 @@ class CGTNNewsCrawler:
         date_tags = soup.find_all(['time', 'span'], attrs={'class': lambda x: x and ('date' in x or 'time' in x)})
         for tag in date_tags:
             date_text = tag.get_text().strip()
-            print(f"尝试解析日期: {date_text}")
+            info(f"尝试解析日期: {date_text}")
             parsed_date = self.parse_date(date_text)
             if parsed_date:
                 publish_date = parsed_date
-                print(f"成功解析日期: {publish_date}")
+                info(f"成功解析日期: {publish_date}")
                 break
         
         # 如果没找到，尝试从meta标签中提取
@@ -242,12 +380,12 @@ class CGTNNewsCrawler:
             meta_date = soup.find('meta', attrs={'property': 'article:published_time'})
             if meta_date and meta_date.get('content'):
                 try:
-                    print(f"尝试从meta标签解析日期: {meta_date['content']}")
+                    info(f"尝试从meta标签解析日期: {meta_date['content']}")
                     # ISO格式的日期
                     publish_date = datetime.fromisoformat(meta_date['content'].replace('Z', '+00:00'))
-                    print(f"成功从meta标签解析日期: {publish_date}")
+                    info(f"成功从meta标签解析日期: {publish_date}")
                 except Exception as e:
-                    print(f"从meta标签解析日期失败: {e}")
+                    error(f"从meta标签解析日期失败: {e}")
         
         # 提取正文内容
         content = []
@@ -293,7 +431,7 @@ class CGTNNewsCrawler:
         # 如果找到了容器，检查段落数量
         if article_body:
             para_count = len(article_body.find_all('p'))
-            print(f"找到的文章容器包含{para_count}个段落")
+            info(f"找到的文章容器包含{para_count}个段落")
         
         # 改进的乱码检测函数
         def is_likely_garbage(text):
@@ -348,7 +486,7 @@ class CGTNNewsCrawler:
                         # 使用改进的乱码检测
                         if not is_likely_garbage(text):
                             content.append(text)
-            print(f"从文章容器提取了{len(content)}个段落")
+            info(f"从文章容器提取了{len(content)}个段落")
         
         # 如果上面的方法失败或提取的内容太少，尝试其他方法
         if not content or len(content) < 2:
@@ -362,14 +500,14 @@ class CGTNNewsCrawler:
                     # 使用改进的乱码检测
                     if not is_likely_garbage(text):
                         content.append(text)
-            print(f"从整个页面提取了{len(content)}个段落")
+            info(f"从整个页面提取了{len(content)}个段落")
         
         # 如果还是没有提取到内容，尝试获取meta描述
         if not content:
             meta_desc = soup.find('meta', attrs={'name': 'description'})
             if meta_desc and meta_desc.get('content'):
                 content = [meta_desc['content'].strip()]
-                print(f"从meta描述提取内容")
+                info(f"从meta描述提取内容")
         
         # 改进的内容清理逻辑，更保留更多有意义的内容
         cleaned_content = []
@@ -400,22 +538,22 @@ class CGTNNewsCrawler:
                 cleaned_content.append(para)
         
         content_str = '\n'.join(cleaned_content)
-        print(f"提取的内容长度: {len(content_str)}字符")
+        info(f"提取的内容长度: {len(content_str)}字符")
         
         return title, publish_date, content_str
     
     def crawl(self):
         """执行爬虫主程序 - 轻量、快速、高随机性版本"""
-        print("开始从CGTN网站抓取适合翻译练习的新闻...")
-        print(f"查找{self.three_days_ago.strftime('%Y-%m-%d')}以来的新闻")
+        info("开始从CGTN网站抓取适合翻译练习的新闻...")
+        info(f"查找{self.three_days_ago.strftime('%Y-%m-%d')}以来的新闻")
         
         try:
             # 获取新闻链接（优先使用网站地图）
             news_links = self.extract_news_links()
-            print(f"找到{len(news_links)}个潜在的新闻链接")
+            info(f"找到{len(news_links)}个潜在的新闻链接")
             
             if not news_links:
-                print("未找到任何新闻链接")
+                warning("未找到任何新闻链接")
                 return None
             
             # 增强随机性 - 多次打乱链接顺序
@@ -423,26 +561,26 @@ class CGTNNewsCrawler:
                 random.shuffle(news_links)
                 random.shuffle(news_links)
             
-            # 快速筛选 - 只检查前50个链接，提高效率
-            max_links_to_check = 50
+            # 快速筛选 - 只检查前N个链接，提高效率
+            max_links_to_check = self.max_links_to_check
             for i, link in enumerate(news_links[:max_links_to_check]):
                 # 检查链接是否符合robots.txt规则和排除breakingnews
                 if '.do' in link or 'contents.0.shareBody.shareUrl' in link or 'account.user.cgtn.com' in link or 'breakingnews' in link.lower():
-                    print(f"跳过不符合条件的链接: {link}")
+                    info(f"跳过不符合条件的链接: {link}")
                     continue
                 
-                print(f"处理第{i+1}/{max_links_to_check}个链接")
+                info(f"处理第{i+1}/{max_links_to_check}个链接")
                 
                 title, publish_date, content = self.extract_news_content(link)
                 
                 # 调试信息
-                print(f"\n调试信息:\n标题: {title}\n日期: {publish_date}\n内容长度: {len(content) if content else 0}字符")
+                info(f"\n调试信息:\n标题: {title}\n日期: {publish_date}\n内容长度: {len(content) if content else 0}字符")
                 if publish_date:
-                    print(f"是否在3天内: {self.is_within_three_days(publish_date)}")
+                    info(f"是否在{config_manager.get('crawler.date_range_days')}天内: {self.is_within_date_range(publish_date)}")
                 
-                # 严格的内容筛选条件：日期在3天内、有标题、内容足够长（至少500字符）
-                if publish_date and self.is_within_three_days(publish_date) and title and content and len(content) >= 500:
-                    print(f"找到符合条件的新闻: {title}")
+                # 严格的内容筛选条件：日期在3天内、有标题、内容足够长
+                if publish_date and self.is_within_date_range(publish_date) and title and content and len(content) >= self.content_length_min:
+                    info(f"找到符合条件的新闻: {title}")
                     return {
                         'title': title,
                         'date': publish_date,
@@ -451,20 +589,20 @@ class CGTNNewsCrawler:
                     }
                 
                 # 减少延迟时间，提高抓取速度
-                time.sleep(random.uniform(0.5, 1.5))
+                time.sleep(random.uniform(*self.sleep_range))
             
-            print("未找到最近3天的新闻")
+            warning("未找到最近3天的新闻")
             return None
         except Exception as e:
-            print(f"爬虫执行过程中发生错误: {e}")
+            error(f"爬虫执行过程中发生错误: {e}")
             # 在发生错误时，尝试回退到使用首页链接的方法
-            print("尝试使用备用方法获取新闻...")
+            info("尝试使用备用方法获取新闻...")
             try:
                 # 直接使用首页链接方法
                 news_links = self.extract_news_links_from_homepage()
                 for link in news_links:
                     title, publish_date, content = self.extract_news_content(link)
-                    if publish_date and self.is_within_three_days(publish_date) and title and content:
+                    if publish_date and self.is_within_date_range(publish_date) and title and content:
                         return {
                             'title': title,
                             'date': publish_date,
@@ -472,7 +610,7 @@ class CGTNNewsCrawler:
                             'content': content
                         }
             except:
-                print("备用方法也失败了")
+                warning("备用方法也失败了")
             return None
 
 def write_news_to_md(news):
@@ -491,10 +629,10 @@ def write_news_to_md(news):
         filename = f"{date_str}_{title_for_filename}.md"
         
         # 创建输出目录（如果不存在）
-        output_dir = "output_news_translation"
+        output_dir = config_manager.get('output.directory')
         if not os.path.exists(output_dir):
             os.makedirs(output_dir)
-            print(f"创建输出目录: {output_dir}")
+            info(f"创建输出目录: {output_dir}")
         
         # 完整文件路径
         full_path = os.path.join(output_dir, filename)
@@ -511,16 +649,16 @@ def write_news_to_md(news):
             f.write("\n\n")
             f.write("---\n\n")
             f.write("### 中文翻译（请在此处输入你的翻译）\n\n")
-            f.write("\n[你的翻译内容]\n")
+            f.write("\n[你的翻译内容]")
             f.write("\n\n")
             f.write("---\n\n")
             f.write("### AI批改提示\n\n")
-            f.write("请帮我详细分析这段翻译练习：\n1. 指出其中的生词、难词并提供精准释义\n2. 标记翻译中不通顺、不符合中文表达习惯或与原文意思有偏差的地方，并给出优化建议\n3. 提取原文中的精彩表达（如地道短语、固定搭配、修辞手法等），并提供对应的中文翻译和词汇对比分析\n4. 总结翻译过程中需要注意的语言点和提升方向。\n")
+            f.write(config_manager.get('ai.correction_prompt'))
         
-        print(f"适合翻译练习的新闻已保存至: {full_path}")
+        info(f"适合翻译练习的新闻已保存至: {full_path}")
         return True
     except Exception as e:
-        print(f"写入文件时发生错误: {e}")
+        error(f"写入文件时发生错误: {e}")
         return False
 
 if __name__ == "__main__":
@@ -530,4 +668,4 @@ if __name__ == "__main__":
     if news:
         write_news_to_md(news)
     else:
-        print("未能获取到符合条件的新闻")
+        warning("未能获取到符合条件的新闻")

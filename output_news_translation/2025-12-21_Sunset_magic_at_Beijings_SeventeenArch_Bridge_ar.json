@@ -1,0 +1,56 @@
+{
+  "vocabulary_issues": [],
+  "sentence_issues": [],
+  "excellent_expressions": [
+    {
+      "original": "a light-and-shadow 'magic show'",
+      "translation": "光影'魔术秀'",
+      "analysis": "将'light-and-shadow'译为'光影'，既简洁又形象，'magic show'译为'魔术秀'，生动地传达了原文的比喻效果，符合中文表达习惯。"
+    },
+    {
+      "original": "the interplay between the sun's altitude and azimuth, the bridge's orientation, and the reflection on the lake's surface",
+      "translation": "太阳高度角与方位角、桥体朝向及湖面反光的共同作用",
+      "analysis": "将复杂的科学现象'太阳高度角与方位角'准确翻译，'共同作用'一词精炼地概括了'interplay'的含义，句式紧凑，逻辑清晰。"
+    },
+    {
+      "original": "From the first glimmers of golden light to the moment the arches are fully bathed in a mix of orange and red beams",
+      "translation": "从第一缕金辉初现到拱顶完全沐浴在橙红交织的光束中",
+      "analysis": "'第一缕金辉初现'和'沐浴在橙红交织的光束中'的译法富有诗意，'初现'、'沐浴'、'交织'等词语生动描绘了光影变化的过程，文学性强。"
+    }
+  ],
+  "language_points": [
+    {
+      "point": "专有名词翻译",
+      "explanation": "'Summer Palace'译为'颐和园'，'Seventeen-Arch Bridge'译为'十七孔桥'，'Kunming Lake'译为'昆明湖'，均采用标准、公认的译名，准确无误。"
+    },
+    {
+      "point": "时间状语处理",
+      "explanation": "'at sunset around the winter solstice'译为'冬至日落时分'，将介词短语'around'隐含的时间范围（前后）融入'时分'中，处理自然，符合中文时间表达习惯。"
+    },
+    {
+      "point": "被动语态转换",
+      "explanation": "原文'The setting sun illuminates...'和'...the arches are fully bathed...'均使用了主动或被动语态。译文'夕阳将...映照得分明'和'拱顶完全沐浴在...中'，通过使用'将'字句和'沐浴在...中'的主动形式，避免了生硬的欧化句式，更符合中文主动表述多的特点。"
+    },
+    {
+      "point": "长句拆分与重组",
+      "explanation": "原文最后一句是一个包含时间状语从句的复合句。译文将其拆分为'从...到...，这场奇观持续约两三个小时。'，通过使用'从...到...'的结构清晰呈现时间跨度，并将主句信息后置，符合中文信息编排常将时间、条件等背景前置的规律。"
+    }
+  ],
+  "overall_evaluation": {
+    "score": 95,
+    "strengths": [
+      "术语翻译准确，如'高度角与方位角'、'十七孔桥'等。",
+      "语言流畅自然，充分考虑了中英文表达差异，进行了恰当的句式转换和语序调整。",
+      "用词优美且准确，如'金辉初现'、'沐浴'、'橙红交织'等，提升了译文的文学性和画面感。",
+      "整体逻辑清晰，完整传达了原文描述现象、解释原因、说明持续时间的三个层次。"
+    ],
+    "weaknesses": [
+      "译文将'illuminates all the arches...'译为'映照得分明'，'分明'一词虽可理解，但略显书面化，若强调'全部'或'每一个'的意味可更突出。",
+      "'unfolds'译为'上演'很生动，但若想更贴近'展开、呈现'的原文意象，或可考虑'呈现'等词。"
+    ],
+    "suggestions": [
+      "对于'illuminates all the arches'，可微调为'将十七孔桥的所有桥洞依次照亮'或'映亮十七孔桥的每一个桥洞'，以更突出'全部'和动态过程。",
+      "保持现有高水准的同时，可在类似科普或文学翻译中，继续注重这种科学与美感结合的译法。"
+    ]
+  }
+}
